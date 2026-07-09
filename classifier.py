@@ -36,7 +36,7 @@ def classify_request(request_text: str) -> dict:
                     "content": prompt
                 }
             ],
-            model="llama3-8b-8192", # Alternatively: "llama3-70b-8192"
+            model="llama-3.1-8b-instant", # Alternatively: "llama3-70b-8192"
             temperature=0.1,        # Low temperature for deterministic output
             response_format={"type": "json_object"} # Forces Llama to output valid JSON
         )
@@ -65,7 +65,7 @@ def generate_ai_response(prompt_instruction: str) -> str:
                     "content": prompt_instruction
                 }
             ],
-            model="llama3-8b-8192",
+            model="llama-3.1-8b-instant",
             temperature=0.7,
         )
         return chat_completion.choices[0].message.content
